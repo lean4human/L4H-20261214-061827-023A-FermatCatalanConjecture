@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the triples of power values $(x^p,y^q,z^r)$ that satisfy $x^p+y^q=z^r$ under the assumptions below.",
+      "id": "unit-coefficient-power-equation",
+      "lean_fragment": "x ^ p + y ^ q = z ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "底数 $x,y,z$ 是两两互素的正整数，允许底数等于 $1$。",
+      "id": "positive-pairwise-coprime-bases",
+      "lean_fragment": "0 < x ∧ 0 < y ∧ 0 < z ∧\n      0 < p ∧ 0 < q ∧ 0 < r ∧\n      Nat.Coprime x y ∧ Nat.Coprime x z ∧ Nat.Coprime y z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents $p,q,r$ range over the positive integers and satisfy $\\frac{1}{p}+\\frac{1}{q}+\\frac{1}{r}<1$.",
+      "id": "positive-exponents-and-strict-reciprocal-threshold",
+      "lean_fragment": "0 < p ∧ 0 < q ∧ 0 < r ∧\n      Nat.Coprime x y ∧ Nat.Coprime x z ∧ Nat.Coprime y z ∧\n      x ^ p + y ^ q = z ^ r ∧\n      ((1 : ℝ) / (p : ℝ) + 1 / (q : ℝ) + 1 / (r : ℝ) < 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "同一个有序三元组有多种底数与指数表示时，只计一次。",
+      "id": "distinct-values-with-existential-witnesses",
+      "lean_fragment": "∃ x y z p q r : ℕ,\n      0 < x ∧ 0 < y ∧ 0 < z ∧\n      0 < p ∧ 0 < q ∧ 0 < r ∧\n      Nat.Coprime x y ∧ Nat.Coprime x z ∧ Nat.Coprime y z ∧\n      x ^ p + y ^ q = z ^ r ∧\n      ((1 : ℝ) / (p : ℝ) + 1 / (q : ℝ) + 1 / (r : ℝ) < 1) ∧\n      t = (x ^ p, y ^ q, z ^ r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这样的三元组是否只有有限多个？",
+      "id": "finiteness-across-all-admissible-exponents",
+      "lean_fragment": ": Set (ℕ × ℕ × ℕ)).Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-daec7e863397ec93f2dfcd5198c67a3080188f3d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the positive coprime power triples and counts each ordered triple once, even when different bases and exponents give its values. A proof or disproof would settle whether that set is finite.",
+      "credit": "Henri Darmon and Andrew Granville stated the conjecture and proved the fixed-exponent theorem in their 1995 paper. They credit Blair Kelly III, Reese Scott and Benne de Weger with independently finding the five small examples, and Frits Beukers and Don Zagier with finding the five large examples.",
+      "motivation": "Darmon and Granville proved finiteness for each fixed choice of exponents. Their conjecture asks whether the power triples still form a finite set when all three exponents may vary.",
+      "statement": "Consider the triples of power values $(x^p,y^q,z^r)$ that satisfy $x^p+y^q=z^r$ under the assumptions below. Are there only finitely many such triples? Different representations of the same ordered triple count once.",
+      "title": "Fermat–Catalan conjecture"
+    },
+    "zh": {
+      "contribution": "本站的 Lean 目标定义了满足条件的正整数幂值三元组。不同底数和指数给出同一个有序三元组时只计一次。证明或否证将判定这个集合是否有限。",
+      "credit": "Henri Darmon 与 Andrew Granville 在 1995 年的论文中陈述了猜想并证明了固定指数定理。论文记载 Blair Kelly III、Reese Scott 和 Benne de Weger 各自找到了五个小例，Frits Beukers 和 Don Zagier 找到了五个大例。",
+      "motivation": "Darmon 和 Granville 证明了每一组固定指数下的有限性。他们进一步猜想，三个指数同时变化时，所得的幂值三元组仍然只有有限多个。",
+      "statement": "考虑满足下列假设和方程 $x^p+y^q=z^r$ 的幂值三元组 $(x^p,y^q,z^r)$。这样的三元组是否只有有限多个？同一个有序三元组有多种底数与指数表示时，只计一次。",
+      "title": "费马–卡塔兰猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061827-023A-FermatCatalanConjecture",
+  "review_scope": {
+    "boundary_cases": "底数一可以出现。底数或指数零被明确排除。任一指数一会使倒数和超过一，三个指数均为三时倒数和等于一，两种情形都达不到严格阈值。",
+    "correspondence": {
+      "conclusion": "外层 Set.Finite 断言由所有合格见证得到的幂值集合有限。证明目标得到原猜想的肯定答案，证明目标的否定得到该集合无限。",
+      "correspondence": "对非零带符号解取绝对值，并将绝对值最大的一项移为和，可得到正项形式。任一正项幂值三元组的带符号原像只来自三个位置的置换和三个符号的选择。允许零项时互素性把其余绝对值限定为一。因此归一化保存有限性与无限性。",
+      "definitions": "幂值三元组在 Lean 中属于 ℕ × ℕ × ℕ。成员资格由六个自然数见证、幂和等式和三项的取值等式共同给出。同一三元组可以有任意多个见证。",
+      "hypotheses": "三个底数、三个指数各自严格为正。三个 Nat.Coprime 只施加于底数。倒数在 ℝ 中求值，三个指数的倒数之和严格小于一。等式三个系数均为一。印本第 3 节对指数签名采用正整数，第 5.2 节按这一范围作统一上界。",
+      "reviewer": "site-review-pxdRRAmWr4RJ83Ue1SgLmwUSlKslBDM1lzwWreszSB8",
+      "scope": "冻结条目覆盖式（2）′的全体幂值有限性。第 515 页随后另问十例之外是否还有解，以及是否存在三个指数都至少为三的解。有限性与这两个存在性问题可以有不同答案。",
+      "source_statement": "Darmon 与 Granville 的 1995 年期刊印本第 515 页以 Fermat–Catalan Conjecture 标出式（2）′。原句断言满足幂和式及严格倒数和限制的互素整数幂值三元组只有有限多个。第 5.2 节第 532–533 页明确处理全为正项的形式。"
+    },
+    "dependencies": "目标直接从 Mathlib 的自然数运算、Nat.Coprime、实数除法和 Set.Finite 定义。它没有使用第 5.2 节的 abc 假设，也没有调用固定的 Formal Conjectures 猜想声明。",
+    "domains": "Lean 用自然数表达正整数底数和指数，并用实数中的正数倒数比较阈值。式（2）′中的整数表述经由符号和位置变换给出与正项版本等价的有限性。",
+    "nonvacuity": "印本首例一加二的三次方等于三的二次方，取底数一、二、三及指数七、三、二，倒数和为四十一除以四十二。该见证向集合贡献有序幂值三元组（一、八、九）。",
+    "preparer": "site-publication-daec7e863397ec93f2dfcd5198c67a3080188f3d",
+    "reviewer": "site-review-pxdRRAmWr4RJ83Ue1SgLmwUSlKslBDM1lzwWreszSB8",
+    "source_sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
+    "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henri Darmon",
+      "Andrew Granville"
+    ],
+    "locator": "Printed p. 515, The Fermat–Catalan Conjecture, equation (2)′. See section 5.2, pp. 532–533, for the positive-integer formulation.",
+    "path": "README.md",
+    "prior_credit": "Darmon and Granville stated the conjecture and proved the fixed-exponent Theorem 2. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding its five small examples, and Frits Beukers and Don Zagier with its five large examples.",
+    "revision": "daec7e863397ec93f2dfcd5198c67a3080188f3d",
+    "sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98"
+  },
+  "source_digest": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
+  "sources": {
+    "README.md": {
+      "sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n({ t : ℕ × ℕ × ℕ |\n    ∃ x y z p q r : ℕ,\n      0 < x ∧ 0 < y ∧ 0 < z ∧\n      0 < p ∧ 0 < q ∧ 0 < r ∧\n      Nat.Coprime x y ∧ Nat.Coprime x z ∧ Nat.Coprime y z ∧\n      x ^ p + y ^ q = z ^ r ∧\n      ((1 : ℝ) / (p : ℝ) + 1 / (q : ℝ) + 1 / (r : ℝ) < 1) ∧\n      t = (x ^ p, y ^ q, z ^ r) } : Set (ℕ × ℕ × ℕ)).Finite\n)\n",
+    "state": "preparing",
+    "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72"
+  },
+  "target_id": "proposition"
+}
