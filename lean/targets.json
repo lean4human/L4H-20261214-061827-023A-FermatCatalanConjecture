@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-061827-023A-FermatCatalanConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72",
+      "source": {
+        "revision": "49dd2c0058d45cb8106c23385159b2768ba8f9a9",
+        "path": "README.md",
+        "sha256": "413775cc034b0dff3608201fa7ae96f3adbfd58ab892483fa4503994ffc4641d",
+        "authors": [
+          "Henri Darmon",
+          "Andrew Granville"
+        ],
+        "locator": "Printed p. 515, The Fermat–Catalan Conjecture, equation (2)′. See section 5.2, pp. 532–533, for the positive-integer formulation.",
+        "prior_credit": "Darmon and Granville stated the conjecture and proved the fixed-exponent Theorem 2. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding its five small examples, and Frits Beukers and Don Zagier with its five large examples."
+      },
+      "reading": {
+        "en": {
+          "statement": "Consider the triples of power values $(x^p,y^q,z^r)$ that satisfy $x^p+y^q=z^r$ under the assumptions below. Are there only finitely many such triples? Different representations of the same ordered triple count once.",
+          "title": "Fermat–Catalan conjecture",
+          "value": "The formal statement fixes the set of admissible power triples as the exponents vary. It makes precise which representations count as the same solution."
+        },
+        "zh": {
+          "statement": "考虑满足下列假设和方程 $x^p+y^q=z^r$ 的幂值三元组 $(x^p,y^q,z^r)$。这样的三元组是否只有有限多个？同一个有序三元组有多种底数与指数表示时，只计一次。",
+          "title": "费马–卡塔兰猜想",
+          "value": "将指数可变时符合条件的幂值三元组固定为一个集合，并明确何时不同的底数与指数表示应计为同一个解。"
+        }
+      }
+    }
+  }
 }
