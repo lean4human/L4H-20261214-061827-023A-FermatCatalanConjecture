@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72",
       "source": {
-        "revision": "49dd2c0058d45cb8106c23385159b2768ba8f9a9",
+        "revision": "daec7e863397ec93f2dfcd5198c67a3080188f3d",
         "path": "README.md",
-        "sha256": "413775cc034b0dff3608201fa7ae96f3adbfd58ab892483fa4503994ffc4641d",
+        "sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
         "authors": [
           "Henri Darmon",
           "Andrew Granville"
