@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "交换两个加项时同步交换对应底数与指数，保持等式成立。非零带符号解可按绝对值归一化为正项等式。",
+      "clause": "unit-coefficient-power-equation",
+      "conclusion": "满足等式及其他假设的见证将其三个幂值赋给外层三元组。一个底数或指数本身不会作为集合坐标。",
+      "definitions": "加数来自 x 的 p 次幂和 y 的 q 次幂，和为 z 的 r 次幂，三项皆在自然数中计算。",
+      "dependencies": "这条等式使用自然数的幂和加法。印本中一般系数式（2）与系数全一的式（2）′应分别读取。",
+      "hypotheses": "三个系数固定为一，等式与六项正性、底数互素性和实数中的严格倒数和条件共同成立。",
+      "nonvacuity": "首个印本例子的幂值为一、八、九，确有一加八等于九，且其见证满足互素与严格阈值。",
+      "quantifiers": "对候选有序三元组逐个检验成员资格。等式约束同一组存在量化的三个底数和三个指数。",
+      "scope_and_credit": "Darmon 与 Granville 在印本第 515 页式（2）′给出这条幂和式。定理 2 另涵盖固定指数的一般系数式（2）。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底数一与每个正整数互素。若将零纳入原文整数解的读法，幂和与互素性把其余两项的绝对值限定为一，故只添有限多个幂值三元组。",
+      "clause": "positive-pairwise-coprime-bases",
+      "conclusion": "Lean 的三个条件准确筛选出互素正底数产生的幂值三元组，并保留底数为一的有效见证。",
+      "definitions": "三个底数取自然数且分别大于零。三个 Nat.Coprime 对应底数位置的三对无序配对。",
+      "dependencies": "正指数保证底数与对应幂值有相同的素因子。该性质和幂和式一起把印本本原性翻译为 Nat.Coprime。",
+      "hypotheses": "当幂和等式成立且指数为正时，素数若整除两个底数对应的幂值就整除第三个幂值。于是三底数的全体最大公因数为一等价于两两互素。",
+      "nonvacuity": "底数一、二、三三对均互素，其指数取七、三、二时给出印本首例，说明底数边界一确实可达到。",
+      "quantifiers": "每个候选幂值三元组可以选取自己的底数三元组。三项正性及三对互素性检验该同一见证。",
+      "scope_and_credit": "印本第 513 页以最大公因数一界定本原解，第 515 页以互素整数幂陈述猜想并列出含一的首例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数一会使倒数和超过一，三、三、三的倒数和恰等于一。Lean 对分母为零的除法也有定义，见证的正性条件已排除零指数。",
+      "clause": "positive-exponents-and-strict-reciprocal-threshold",
+      "conclusion": "该合取项只让双语稿和式（2）′所允许的指数进入见证，因此外层集合同时汇集各个合格指数的幂值。",
+      "definitions": "每个自然数指数先转为实数，再以实数一除以该指数。正性使三个分母非零，也使比较可按有理数精确理解。",
+      "dependencies": "严格阈值读自印本式（2）′。固定 Lean 上游在 Fin 6 的闭区间三到五求和，刚好是这三个指数的倒数。",
+      "hypotheses": "三个指数各自严格大于零，倒数和严格小于一。题面和 Lean 都允许重复指数，也不要求指数之间互素。",
+      "nonvacuity": "七、三、二的倒数和为四十一除以四十二，和底数一、二、三一起满足完整的见证条件。",
+      "quantifiers": "每次成员资格判断可重新选择三个正指数。外层有限性涵盖所有满足条件的指数选择。",
+      "scope_and_credit": "印本第 515 页定理 2 对每组预先给定的指数证明有限性。随指数变化得到的幂值集合是同页猜想的对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底数一的指数可任意增大。指数取七、三、二或八、三、二都得到同一个有序三元组（一、八、九）。",
+      "clause": "distinct-values-with-existential-witnesses",
+      "conclusion": "同一个有序三元组在集合中只出现一次。交换两个加项至多增加一种次序，故保留原问题所问的有限性。",
+      "definitions": "见证映射为三个自然数幂值的有序三元组，集合的相等以坐标值决定。上游用该映射的集合像给出同一成员条件。",
+      "dependencies": "Lean 的 Set 依据成员谓词表达幂值集合。Formal Conjectures 固定声明前的第 44–45 行用集合像表达相同的取值关系。",
+      "hypotheses": "同一组六个见证必须同时满足正性、三对底数互素、幂和式和严格倒数和。两个成员相等只要求三个幂值对应相等。",
+      "nonvacuity": "直接以整数运算复算印本第 515 页十个例子，逐个满足等式、三对互素与阈值，交换加项归一后仍有十个不同三元组。",
+      "quantifiers": "外层自由变量是候选三元组。六个自然数均在成员谓词中存在量化，拥有一组见证便取得成员资格。",
+      "scope_and_credit": "第 515 页原句使用幂值三元组。十个例子由论文所列五位贡献者找到，数量仅描述文中列举的实例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "额外找到一个合法三元组只会增加一个成员。证明每组固定指数的解集有限，也仍需额外论证才能控制随指数变化的并集。",
+      "clause": "finiteness-across-all-admissible-exponents",
+      "conclusion": "证明 wishpool_target_prop 即证明所有合格幂值三元组的全局有限性。证明其否定必须建立无限性，例如给出无限多个互不相同的合格幂值三元组。",
+      "definitions": "wishpool_target_prop 是闭合的 Prop，内容是合格幂值集合的有限性。否定这个同一 Prop 即断言集合不有限。",
+      "dependencies": "Lean 目标依赖 Mathlib 的 Set.Finite。原文第 5.2 节的推导依赖 abc 猜想。固定上游的主声明止于 sorry，未提供可供题仓核验的证明。",
+      "hypotheses": "有限性只依赖集合定义中的正性、互素性、幂和及严格倒数和。目标没有把 abc 猜想列为额外前提。",
+      "nonvacuity": "印本十例和底数为一的见证说明集合非空。有限个实算实例只验证成员资格，无法判定这一集合的有限性。",
+      "quantifiers": "Set.Finite 放在集合构造的最外层。自然数见证全在该集合的成员谓词内，三个指数都未被固定为外部参数。",
+      "scope_and_credit": "Darmon 与 Granville 提出原猜想并证明固定指数定理。全局范围以本站冻结目标的同一命题为准，成立或不成立由题仓正式证明回执确定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d79097e9dba59185cbccd7346246431bf99931ae4688500b03127c5bbbc2ce3",
+  "repository": "lean4human/L4H-20261214-061827-023A-FermatCatalanConjecture",
+  "reviewer_operation": "site-review-pxdRRAmWr4RJ83Ue1SgLmwUSlKslBDM1lzwWreszSB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1995 年《Bulletin of the London Mathematical Society》27 卷第 6 期印本第 515 页式（2）′同时给出幂值对象、幂和等式、互素性、严格阈值和全局有限性。第 513 页定义本原解，第 532–533 页用全为正项的版本作条件推导。三个正指数下，素数整除底数当且仅当它整除对应幂值。幂和中能整除任两项的素数一定也整除第三项，因此本原性与两两互素在此等价。将带符号等式写成三个非零带符号项之和为零，孤立符号的一项的绝对值等于另两项绝对值的和。取底数绝对值并同步重排指数即可得到冻结目标中的正项见证。每个正项三元组只有有限多个符号和排列原像。若容许零项，互素性仅容许其余两项的绝对值均为一，只添有限多个值。加项交换也每次至多产生两个次序。两种版本的全局有限性因而等价。第 515 页后续的两个存在性问题和固定指数定理 2 各自独立，第 532–533 页的全局推导以 abc 猜想为前提。",
+  "source_digest": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
+  "target_id": "proposition"
+}

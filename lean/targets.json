@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72",
-      "source": {
-        "revision": "daec7e863397ec93f2dfcd5198c67a3080188f3d",
-        "path": "README.md",
-        "sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
-        "authors": [
-          "Henri Darmon",
-          "Andrew Granville"
-        ],
-        "locator": "Printed p. 515, The Fermat–Catalan Conjecture, equation (2)′. See section 5.2, pp. 532–533, for the positive-integer formulation.",
-        "prior_credit": "Darmon and Granville stated the conjecture and proved the fixed-exponent Theorem 2. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding its five small examples, and Frits Beukers and Don Zagier with its five large examples."
-      },
       "reading": {
         "en": {
           "statement": "Consider the triples of power values $(x^p,y^q,z^r)$ that satisfy $x^p+y^q=z^r$ under the assumptions below. Are there only finitely many such triples? Different representations of the same ordered triple count once.",
@@ -36,7 +23,44 @@
           "title": "费马–卡塔兰猜想",
           "value": "将指数可变时符合条件的幂值三元组固定为一个集合，并明确何时不同的底数与指数表示应计为同一个解。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "底数一可以出现。底数或指数零被明确排除。任一指数一会使倒数和超过一，三个指数均为三时倒数和等于一，两种情形都达不到严格阈值。",
+        "correspondence": {
+          "conclusion": "外层 Set.Finite 断言由所有合格见证得到的幂值集合有限。证明目标得到原猜想的肯定答案，证明目标的否定得到该集合无限。",
+          "correspondence": "对非零带符号解取绝对值，并将绝对值最大的一项移为和，可得到正项形式。任一正项幂值三元组的带符号原像只来自三个位置的置换和三个符号的选择。允许零项时互素性把其余绝对值限定为一。因此归一化保存有限性与无限性。",
+          "definitions": "幂值三元组在 Lean 中属于 ℕ × ℕ × ℕ。成员资格由六个自然数见证、幂和等式和三项的取值等式共同给出。同一三元组可以有任意多个见证。",
+          "hypotheses": "三个底数、三个指数各自严格为正。三个 Nat.Coprime 只施加于底数。倒数在 ℝ 中求值，三个指数的倒数之和严格小于一。等式三个系数均为一。印本第 3 节对指数签名采用正整数，第 5.2 节按这一范围作统一上界。",
+          "reviewer": "site-review-pxdRRAmWr4RJ83Ue1SgLmwUSlKslBDM1lzwWreszSB8",
+          "scope": "冻结条目覆盖式（2）′的全体幂值有限性。第 515 页随后另问十例之外是否还有解，以及是否存在三个指数都至少为三的解。有限性与这两个存在性问题可以有不同答案。",
+          "source_statement": "Darmon 与 Granville 的 1995 年期刊印本第 515 页以 Fermat–Catalan Conjecture 标出式（2）′。原句断言满足幂和式及严格倒数和限制的互素整数幂值三元组只有有限多个。第 5.2 节第 532–533 页明确处理全为正项的形式。"
+        },
+        "dependencies": "目标直接从 Mathlib 的自然数运算、Nat.Coprime、实数除法和 Set.Finite 定义。它没有使用第 5.2 节的 abc 假设，也没有调用固定的 Formal Conjectures 猜想声明。",
+        "domains": "Lean 用自然数表达正整数底数和指数，并用实数中的正数倒数比较阈值。式（2）′中的整数表述经由符号和位置变换给出与正项版本等价的有限性。",
+        "evidence": {
+          "audit_sha256": "79a39df98d08bd8b743f3cb3cd0d13d30207ff47ecb62e4888a70b73e43c5c12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d79097e9dba59185cbccd7346246431bf99931ae4688500b03127c5bbbc2ce3"
+        },
+        "nonvacuity": "印本首例一加二的三次方等于三的二次方，取底数一、二、三及指数七、三、二，倒数和为四十一除以四十二。该见证向集合贡献有序幂值三元组（一、八、九）。",
+        "preparer": "site-publication-daec7e863397ec93f2dfcd5198c67a3080188f3d",
+        "reviewer": "site-review-pxdRRAmWr4RJ83Ue1SgLmwUSlKslBDM1lzwWreszSB8",
+        "source_sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98",
+        "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72"
+      },
+      "source": {
+        "authors": [
+          "Henri Darmon",
+          "Andrew Granville"
+        ],
+        "locator": "Printed p. 515, The Fermat–Catalan Conjecture, equation (2)′. See section 5.2, pp. 532–533, for the positive-integer formulation.",
+        "path": "README.md",
+        "prior_credit": "Darmon and Granville stated the conjecture and proved the fixed-exponent Theorem 2. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding its five small examples, and Frits Beukers and Don Zagier with its five large examples.",
+        "revision": "daec7e863397ec93f2dfcd5198c67a3080188f3d",
+        "sha256": "757cb1211b099515d074e4ee482a1057c762f75d16199a97310cf8b8a2ef4d98"
+      },
+      "state": "ready",
+      "target_digest": "4e155fcef2db68b23b6b7bb06a3874931df40632f327ad374d02b5839674cd72"
     }
   }
 }
